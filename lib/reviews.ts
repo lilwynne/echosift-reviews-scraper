@@ -637,6 +637,16 @@ function getSourceConfig(url: string): SourceConfig | FetchReviewsFailure {
   return unsupportedSourceFailure();
 }
 
+export function validateReviewSourceUrl(
+  url: string
+): { ok: true; source: ReviewSource } | FetchReviewsFailure {
+  const result = getSourceConfig(url);
+  if (isFetchReviewsFailure(result)) {
+    return result;
+  }
+  return { ok: true, source: result.source };
+}
+
 function normalizeProductHuntProduct(
   post: ProductHuntGraphqlPost,
   productUrl: string

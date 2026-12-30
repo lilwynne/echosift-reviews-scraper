@@ -24,3 +24,5 @@ yarn-error.log*
 
 # macOS metadata
 .DS_Store
+/.alipay-sandbox.json
+/.alipay-sandbox.*

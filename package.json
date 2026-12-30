@@ -7,15 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "npm run test:review-ingestion && npm run test:api-guards && npm run test:ai-analysis && npm run test:analyze-route",
+    "test": "npm run test:review-ingestion && npm run test:api-guards && npm run test:ai-analysis && npm run test:analyze-route && npm run test:a2m",
     "test:review-ingestion": "node --experimental-strip-types --test scripts/test-review-ingestion.mjs",
     "test:api-guards": "node --experimental-strip-types --test scripts/test-api-guards.mjs",
     "test:ai-analysis": "node --experimental-strip-types --test scripts/test-ai-analysis.mjs",
-    "test:analyze-route": "node --loader ./scripts/test-esm-loader.mjs --experimental-strip-types --test scripts/test-analyze-route.mjs"
+    "test:analyze-route": "node --loader ./scripts/test-esm-loader.mjs --experimental-strip-types --test scripts/test-analyze-route.mjs",
+    "test:a2m": "node --test scripts/test-a2m.mjs"
   },
   "dependencies": {
     "@upstash/qstash": "^2.11.0",
     "@upstash/redis": "^1.38.0",
+    "alipay-sdk": "^4.14.0",
     "autoprefixer": "^10.4.20",
     "framer-motion": "^12.40.0",
     "google-play-scraper": "^10.1.2",
